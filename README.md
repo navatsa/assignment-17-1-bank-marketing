@@ -38,18 +38,25 @@ Run all cells. The notebook will download the dataset from UCI on first run and 
 
 ## Summary of Findings
 
-> _Populated after running the notebook — see the **Findings** section at the bottom of
-> [notebooks/assignment_17_1_bank_marketing.ipynb](notebooks/assignment_17_1_bank_marketing.ipynb)._
-
-Headline metrics on the test set (filled in by the notebook):
+Full write-up: **[RESULTS.md](RESULTS.md)**. Headline metrics on the test set (n = 8,238):
 
 | Model | Test Accuracy | Test ROC-AUC | Test F1 (positive class) |
-|---|---|---|---|
-| Baseline (DummyClassifier) | — | — | — |
-| Logistic Regression (tuned) | — | — | — |
-| K-Nearest Neighbors (tuned) | — | — | — |
-| Decision Tree (tuned)       | — | — | — |
-| SVM (tuned)                 | — | — | — |
+|---|---:|---:|---:|
+| Baseline (DummyClassifier) | 0.8874 | 0.5000 | 0.0000 |
+| Logistic Regression (tuned) | 0.9014 | 0.8008 | 0.3333 |
+| K-Nearest Neighbors (tuned) | 0.9028 | 0.7915 | 0.3504 |
+| **Decision Tree (tuned)** ⭐ | **0.9002** | **0.8095** | **0.3773** |
+| SVM Linear (tuned) | 0.9011 | 0.7985 | 0.3191 |
+
+**Winner:** the tuned **Decision Tree** (`max_depth=8, min_samples_leaf=20`) — best Test ROC-AUC
+(0.8095) and best positive-class F1 (0.3773). At its operating point it converts at ~63.5%
+precision vs. the 11.3% base rate, a **~5.6× lift** on the bank's call list.
+
+Key business levers identified:
+- Counter-cyclical campaigning (negative `emp.var.rate` coefficient is the strongest single driver)
+- Prefer cellular over telephone contact
+- Concentrate volume in March, September, October, December
+- Build a re-engagement track for customers with `poutcome = success`
 
 ## Notebook Link
 
